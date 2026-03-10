@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
@@ -22,6 +23,7 @@ public class Player : MonoBehaviour
     {
         // todo - get and cache animator
         bulletTimer = 0;
+        DontDestroyOnLoad(gameObject);
        
     }
 
@@ -111,6 +113,21 @@ public class Player : MonoBehaviour
     public void destroySelf()
     {
         script.playPlayerdeath();
-       Destroy(gameObject);
+        
+       
+        StartCoroutine(_loadCredits());
+        
+       
+
+        IEnumerator _loadCredits()
+        {
+          //  yield return new WaitForSeconds(3f);   
+            SceneManager.LoadScene(3);            
+            yield return new WaitForSeconds(5f);  
+            SceneManager.LoadScene(0);
+            Destroy(gameObject);
+
+        }
+       
     }
 }

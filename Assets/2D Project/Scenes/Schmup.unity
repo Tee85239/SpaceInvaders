@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a35e5f52f81b66448b074842e6faa775, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1
-  points: 25
+  points: 20
   speed: 5
   randNum: 0
   enemyBullet: {fileID: 3686994992553292211, guid: 7ac8316c14961924bbc3cd8f3f3aa198, type: 3}
@@ -1748,7 +1748,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a35e5f52f81b66448b074842e6faa775, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1
-  points: 1000
+  points: 30
   speed: 3
   randNum: 0
   enemyBullet: {fileID: 3686994992553292211, guid: 7ac8316c14961924bbc3cd8f3f3aa198, type: 3}
@@ -2169,7 +2169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a35e5f52f81b66448b074842e6faa775, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1
-  points: 200
+  points: 10
   speed: 10
   randNum: 0
   enemyBullet: {fileID: 3686994992553292211, guid: 7ac8316c14961924bbc3cd8f3f3aa198, type: 3}

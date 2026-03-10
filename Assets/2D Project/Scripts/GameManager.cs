@@ -1,6 +1,8 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
@@ -71,6 +73,18 @@ public class GameManager : MonoBehaviour
         scoreINT.text = "Score: " + appendZero;
         CheckHighscore();
         updateHighscoreText();
+        if(score >= 500)
+        {
+            StartCoroutine(_loadCredits());
+
+            IEnumerator _loadCredits()
+            {
+                SceneManager.LoadScene(3);
+                yield return new WaitForSeconds(5f);
+                SceneManager.LoadScene(0);
+
+            }
+        }
         moveLoop();
     }
 
@@ -81,6 +95,19 @@ public class GameManager : MonoBehaviour
         scoreINT.text = "Score: " + appendZero;
         CheckHighscore();
         updateHighscoreText();
+        if(score >= 500)
+        {
+            StartCoroutine(_loadCredits());
+
+            IEnumerator _loadCredits()
+            {
+                SceneManager.LoadScene(3);
+                yield return new WaitForSeconds(5f);
+                SceneManager.LoadScene(0);
+
+            }
+
+        }
 
         Debug.Log(score);
         
