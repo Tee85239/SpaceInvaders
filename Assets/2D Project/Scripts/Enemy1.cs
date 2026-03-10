@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System;
 using Unity.Mathematics;
 using Unity.VisualScripting;
@@ -17,6 +18,7 @@ public class Enemy1 : MonoBehaviour
     public int randNum;
     private float bulletTime = 3f;
     public GameObject enemyBullet;
+    public AudioScript script;
     void Start()
     {
         randNum = UnityEngine.Random.Range(1, 10);
@@ -56,7 +58,9 @@ public class Enemy1 : MonoBehaviour
             if (ifShot == 1)
             {
                 GameObject shot = Instantiate(enemyBullet, gameObject.transform.position, Quaternion.identity);
+                script.playEnemyShoot();
                 Destroy(shot, 2f);
+                
             }
         }
 
@@ -76,15 +80,25 @@ public class Enemy1 : MonoBehaviour
             {
                 
                 onKill?.Invoke(this, new onEnemyKill { Points = points });
-                Destroy(gameObject);
+
+                GetComponent<Animator>().SetTrigger("trigger1");
+               // Destroy(gameObject);
 
             }
 
         }
 
-
+       
 
 
     }
+
+    public void destroySelf()
+    {
+        script.playEnemydeath();
+        Destroy(gameObject);
+    }
+
+
 
 }

@@ -16,7 +16,10 @@ public class Enemy : MonoBehaviour
     public event EventHandler<onEnemyKill> onKill;
     [SerializeField]
     private int points = 10;
-    
+    public AudioScript script;
+
+
+
 
     public class onEnemyKill : EventArgs {
         public int Points { get; set; }
@@ -42,6 +45,7 @@ public class Enemy : MonoBehaviour
             {
                 Debug.Log("Ouch!");
                onKill?.Invoke(this, new onEnemyKill {Points = points});
+                AudioScript.Instance.playEnemydeath();
                 Destroy(gameObject);
 
             }
@@ -65,10 +69,14 @@ public class Enemy : MonoBehaviour
             if (ifShot == 1)
             {
                 GameObject shot = Instantiate(enemyBullet, gameObject.transform.position, Quaternion.identity);
+                AudioScript.Instance.playEnemyShoot();
                 Destroy(shot, 2f);
             }
         }
     }
 
+    
+    
+   
 
 }

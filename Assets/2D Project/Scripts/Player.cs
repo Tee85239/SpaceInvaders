@@ -15,6 +15,7 @@ public class Player : MonoBehaviour
     private float bulletSpawnRate = 0.65f;
     private float bulletTimer;
     public float hp = 3f;
+    public AudioScript script;
 
 
     void Start()
@@ -56,6 +57,7 @@ public class Player : MonoBehaviour
         while (Keyboard.current.spaceKey.isPressed && bulletTimer <= 0f)
         {
             bulletTimer = bulletSpawnRate;
+           
             bulletSpawn();
             
            
@@ -73,6 +75,8 @@ public class Player : MonoBehaviour
         
 
         GameObject shot = Instantiate(bulletPrefab, shootOffsetTransform.position, Quaternion.identity);
+        script.playPlayerShoot();
+        GetComponent<Animator>().SetTrigger("Shot Trigger");
         Destroy(shot, 2f);
         //Debug.Log("Bang!");
 
@@ -91,9 +95,10 @@ public class Player : MonoBehaviour
 
             if (hp <= 0)
             {
-                
 
-                Destroy(gameObject);
+                GetComponent<Animator>().SetTrigger("Death Trigger");
+               
+               
 
             }
             print(hp);
@@ -101,5 +106,11 @@ public class Player : MonoBehaviour
 
 
 
+    }
+
+    public void destroySelf()
+    {
+        script.playPlayerdeath();
+       Destroy(gameObject);
     }
 }

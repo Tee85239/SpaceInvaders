@@ -27,11 +27,15 @@ public class GameManager : MonoBehaviour
     private Enemy1[] enemies;
     public int highScore = 0;
     public TextMeshProUGUI highScoreText;
+    public Sprite[] walkFrames;
+    private SpriteRenderer sr;
+    private int currentFrame = 0;
 
 
 
     void Start()
     {
+        
         spawnEnemies();
         moveLoop();
 
@@ -104,11 +108,12 @@ public class GameManager : MonoBehaviour
 
     void moveEnemies()
     {
+        GameObject[] enemyGos = GameObject.FindGameObjectsWithTag("Enemy");
         hasCollided = false;
-        foreach (var enemy in GameObject.FindGameObjectsWithTag("Enemy"))
+        foreach (var enemyGo in enemyGos)
         {
 
-            float wallCheck = enemy.transform.position.x + horizontalMove;
+            float wallCheck = enemyGo.transform.position.x + horizontalMove;
 
 
             if (wallCheck <= leftWall || wallCheck >= rightWall)
@@ -124,10 +129,10 @@ public class GameManager : MonoBehaviour
         if (hasCollided)
         {
             horizontalMove *= -1;
-            foreach (var enemy in GameObject.FindGameObjectsWithTag("Enemy"))
+            foreach (var enemyGo in enemyGos)
             {
                 
-                enemy.transform.position +=  new Vector3(0f, verticalMove, 0f);
+                enemyGo.transform.position +=  new Vector3(0f, verticalMove, 0f);
             }
         }
         else
@@ -135,8 +140,11 @@ public class GameManager : MonoBehaviour
             foreach (var enemy in GameObject.FindGameObjectsWithTag("Enemy"))
             {
                 enemy.transform.position += new Vector3(horizontalMove, 0f, 0f);
+
             }
         }
+
+        stepAnimation(enemyGos);
 
     }
 
@@ -152,6 +160,25 @@ public class GameManager : MonoBehaviour
     void updateHighscoreText()
     {
         highScoreText.text = "Highscore: " + PlayerPrefs.GetInt("High Score", 0);
+    }
+
+    void stepAnimation(GameObject[] enemyGos)
+    {
+        currentFrame++;
+        if (currentFrame >= walkFrames.Length)
+        {
+            currentFrame = 0;
+
+        }
+        foreach (var enemyGo in enemyGos)
+        {
+            SpriteRenderer sr = enemyGo.GetComponent<SpriteRenderer>();
+            if (sr != null)
+            {
+                sr.sprite = walkFrames[currentFrame];
+            }
+        }
+       
     }
 
 }
